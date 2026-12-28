@@ -58,7 +58,7 @@ input:checked+span small{color:#d4e5ee}
 </head>
 <body>
 <header><div class="w"><h1>管理學期末考練習題庫</h1><p id="left"></p></div></header>
-<div id="lock" class="w" hidden><h2>考試開始，題庫已關閉</h2><p>1/4（一）19:45 起停止練習。選擇題請收起所有資料，在 Zuvio 作答。</p><p class="note">如果還沒到考試時間就看到這一頁，請聯絡老師。</p></div>
+<div id="lock" class="w" hidden><h2>準備考試，題庫已關閉</h2><p>1/4（一）19:40 起停止練習。選擇題請收起所有資料，在 Zuvio 作答。</p><p class="note">如果還沒到考試時間就看到這一頁，請聯絡老師。</p></div>
 <main id="app">
 <section id="set"><div class="w">
 <fieldset><legend>練習單元</legend><div id="units" style="display:contents"></div></fieldset>
@@ -83,7 +83,7 @@ input:checked+span small{color:#d4e5ee}
 </main>
 <script>
 {
-const LOCK=Date.parse('2027-01-04T19:45:00+08:00');
+const LOCK=Date.parse('2027-01-04T19:40:00+08:00');
 const UNITS=["12/7 策略管理（一）", "12/14 策略管理（二）", "12/21 組織與控制", "12/28 領導與激勵"];
 let Q=[
 [1, 0, "依課程定義，「策略管理」是指什麼？", ["管理者每天處理的例行事務", "為達成組織目標所採取的一系列全面且整合的行動計畫", "只由行銷部門負責的促銷計畫", "短期內提高營業額的作業方法"], 1, "策略管理是「全面且整合」的行動計畫，不是單一部門或短期的事。"],
@@ -240,7 +240,7 @@ function tick(){
   if(locked)return true;
   const m=LOCK-Date.now()-skew;if(m<=0){shut();return true}
   const d=Math.floor(m/864e5),h=Math.floor(m/36e5)%24,k=Math.floor(m/6e4)%60,s=Math.floor(m/1e3)%60;
-  $('left').innerHTML='1/4 19:45 自動關閉，還有 <b>'+(d?`${d} 天 ${h} 小時`:h?`${h} 小時 ${k} 分`:`${k} 分 ${s} 秒`)+'</b>';return false}
+  $('left').innerHTML='1/4 19:40 自動關閉，還有 <b>'+(d?`${d} 天 ${h} 小時`:h?`${h} 小時 ${k} 分`:`${k} 分 ${s} 秒`)+'</b>';return false}
 if(!tick()){
   const r=S.run;if(!r||!Array.isArray(r.ids)||!r.ids.length||!r.ids.every(n=>get(n)&&r.ord&&r.ord[n]))begin(Q.map(q=>q[0]));else draw();
   timer=setInterval(tick,1000);
