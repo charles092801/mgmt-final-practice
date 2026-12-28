@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>管理學期末考練習題庫</title>
+<meta name="claude:search" content="管理學期末考複習用的選擇題練習頁，共 100 題，分四個單元。學生選單元與練習方式後逐題作答，馬上看到對錯與解析，並可重練錯題。深藍與橘色版面，考試開始時自動鎖定。也可稱為題庫、線上測驗、quiz。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#10222e,#e9f1f5);--sub:light-dark(#4d626f,#a5b8c3);--navy:light-dark(#0b3c5d,#0b3c5d);--soft:light-dark(#e3f0f6,#163243);--line:light-dark(#a9c1ce,#3b5a6c);--acc:#e8792b;--ok:light-dark(#0b6b4a,#6fd9ae);--okbg:light-dark(#dff3ea,#113a2c);--no:light-dark(#a92a1c,#ff9d8f);--nobg:light-dark(#fde7e2,#46201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff}
+.w{max-width:1000px;margin:auto;padding:20px max(16px,4vw)}
+header .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0}
+h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+p{margin:0}
+#left{font-size:16px}#left b{font-size:22px;color:#ffb27d}
+button,label{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.go{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+#set{background:var(--soft)}
+fieldset{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+fieldset small{display:block;font-size:14px;color:var(--sub)}
+input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+input:checked+span small{color:#d4e5ee}
+#msg{margin-top:8px;font-weight:700;color:var(--no)}
+#msg:empty{display:none}
+#top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--sub);font-size:15px}
+#bar{height:8px;border-radius:4px;background:var(--soft);margin:8px 0 20px;overflow:hidden}#bar i{display:block;height:100%;background:var(--acc)}
+#q{font-size:clamp(19px,3vw,23px);line-height:1.55;font-weight:700;margin:0 0 18px;outline:0}
+#opts{display:grid;gap:10px}
+#opts button{text-align:left;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;min-height:54px;font-size:17px}
+#opts button:disabled{opacity:1;color:var(--ink)}
+#opts .ok{background:var(--okbg);border-color:var(--ok)}#opts .no{background:var(--nobg);border-color:var(--no)}
+#opts em{font-style:normal;font-weight:700}.ok em{color:var(--ok)}.no em{color:var(--no)}
+#why{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--soft)}#why b{display:block}
+#nav{display:flex;gap:10px;margin-top:20px}#nav button{flex:1;max-width:220px}#nav .go{margin-left:auto}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+#map button{padding:0;font-size:15px;min-height:44px}
+#map .ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}#map .no{background:var(--nobg);color:var(--no);border-color:var(--no)}#map .cur{box-shadow:0 0 0 3px var(--acc)}
+#big{font-size:52px;line-height:1.1;font-weight:800}
+#bad{padding:0;list-style:none}#bad li{padding:14px 0;border-top:1px solid var(--line)}#bad b{color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.note{font-size:15px;color:var(--sub);margin-top:14px}
+#lock{min-height:75vh;display:grid;align-content:center;gap:14px;font-size:19px}#lock h2{font-size:34px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>管理學期末考練習題庫</h1><p id="left"></p></div></header>
+<div id="lock" class="w" hidden><h2>考試開始，題庫已關閉</h2><p>1/4（一）19:45 起停止練習。選擇題請收起所有資料，在 Zuvio 作答。</p><p class="note">如果還沒到考試時間就看到這一頁，請聯絡老師。</p></div>
+<main id="app">
+<section id="set"><div class="w">
+<fieldset><legend>練習單元</legend><div id="units" style="display:contents"></div></fieldset>
+<fieldset id="modes"><legend>練習方式</legend>
+<label><input type="radio" name="m" id="m-all" value="all" checked><span>依序練習</span></label>
+<label><input type="radio" name="m" id="m-rand" value="rand"><span>隨機 30 題</span></label>
+<label><input type="radio" name="m" id="m-new" value="new"><span>還沒做過的</span></label>
+<label><input type="radio" name="m" id="m-bad" value="bad"><span>只練錯題</span></label></fieldset>
+<button class="go" id="start">重新開始這一組</button><p id="msg" role="status"></p>
+</div></section>
+<section class="w" id="play">
+<div id="top"><span id="pos"></span><span id="score"></span></div><div id="bar"><i></i></div>
+<p id="q" tabindex="-1"></p><div id="opts"></div><div id="why" role="status" hidden></div>
+<div id="nav"><button id="prev">上一題</button><button id="next" class="go">下一題</button></div>
+<p class="note">電腦可以按 1–4 作答，按左右方向鍵換題。選項順序每次都會變。</p>
+</section>
+<section class="w" id="end" hidden><h2>這一組的結果</h2><p id="big"></p><p id="sum"></p>
+<div class="row"><button class="go" id="again">重練這次的錯題</button><button id="back">回去看題目</button></div><ul id="bad"></ul></section>
+<section class="w"><h2>這一組的題號</h2><div id="map"></div>
+<p class="note">題號和「舊題總複習 100 題」相同。綠色是答對，紅色是答錯。練習紀錄只存在這台裝置的瀏覽器，不會傳給老師，也不算分。</p>
+<div class="row"><button id="clear">清除全部紀錄</button></div></section>
+</main>
+<script>
+{
+const LOCK=Date.parse('2027-01-04T19:45:00+08:00');
+const UNITS=["12/7 策略管理（一）", "12/14 策略管理（二）", "12/21 組織與控制", "12/28 領導與激勵"];
+let Q=[
+[1, 0, "依課程定義，「策略管理」是指什麼？", ["管理者每天處理的例行事務", "為達成組織目標所採取的一系列全面且整合的行動計畫", "只由行銷部門負責的促銷計畫", "短期內提高營業額的作業方法"], 1, "策略管理是「全面且整合」的行動計畫，不是單一部門或短期的事。"],
+[2, 0, "下列何者「不是」策略的特性？", ["指導性、長期性", "目標重質不重量", "與環境互動", "以作業性、短期性的計畫為主"], 3, "策略是指導性、長期性的；作業性、短期的計畫不是策略的特性。"],
+[3, 0, "公司底下每個獨立事業單位（SBU）各自的策略，屬於哪一層級？", ["公司策略", "事業策略", "功能策略", "作業策略"], 1, "SBU 是可以獨立經營的事業單位，它「怎麼競爭」就是事業策略。"],
+[4, 0, "行銷部門為了配合公司的低成本策略，改用比較便宜的社群廣告，屬於哪一層級？", ["公司策略", "事業策略", "功能策略", "穩定策略"], 2, "部門配合上層策略去執行，屬於功能策略。"],
+[5, 0, "某超商集團決定：「除了超商，也要跨足藥妝與咖啡連鎖。」這屬於哪一層級的策略？", ["公司策略", "事業策略", "功能策略", "作業計畫"], 0, "決定集團「要做哪些事業」，是公司層級。"],
+[6, 0, "某公司的咖啡事業部決定：「主打平價外帶咖啡，跟連鎖咖啡館拚價格。」這屬於哪一層級？", ["公司策略", "事業策略", "功能策略", "穩定策略"], 1, "單一事業決定「怎麼跟對手競爭」，是事業策略。"],
+[7, 0, "老闆宣布今年要走「高品質、高價位」路線。下列哪一個功能策略「最不」配合這個方向？", ["人資：招募資深專業人員", "行銷：強調品牌與品質", "採購：改用最便宜的原料", "服務：加強售後保固"], 2, "功能策略要配合上層策略；高品質路線卻買最便宜的原料，方向衝突。"],
+[8, 0, "手搖飲店長說：「我們的策略就是今天要賣 300 杯。」依策略的特性，這句話最大的問題是？", ["目標太長期", "太重視品質", "只是短期、作業性的數量目標", "太在意競爭對手"], 2, "策略看長期、重質不重量；「今天賣 300 杯」只是短期的數量目標。"],
+[9, 0, "策略管理程序的第一個步驟是什麼？", ["形成策略", "分析外部環境", "定義組織使命與目標", "評估結果"], 2, "先弄清楚「我是誰、要去哪」，才分析環境、形成策略。"],
+[10, 0, "描述「組織為何而存在、要提供什麼給顧客」的是？", ["使命", "目標", "策略", "預算"], 0, "使命說明組織為何存在、為誰做什麼；目標是要達成什麼，策略是怎麼做到。"],
+[11, 0, "下列何者屬於 SWOT 中的「機會（O）」？", ["公司研發人才充足", "政府推出產業升級補助方案", "公司財務負擔沉重", "競爭對手大幅降價"], 1, "政府補助是外部、對公司有利的事，所以是機會。人才是 S，財務沉重是 W，對手降價是 T。"],
+[12, 0, "「利用外部機會來克服內部劣勢」屬於哪一種 SWOT 配對策略？", ["SO", "WO", "ST", "WT"], 1, "劣勢 W＋機會 O＝WO：借外部機會補自己的弱點。"],
+[13, 0, "早餐店老闆說：「我們的優勢是——最近外送平台很流行。」在 SWOT 中，「外送平台流行」應該歸類為？", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 2, "外送平台流行是外部趨勢，不是自己內部的優勢。"],
+[14, 0, "一家咖啡店「店長經驗豐富」，但「房東明年要大幅漲租」。這兩項在 SWOT 中依序是？", ["S、T", "S、O", "W、T", "O、T"], 0, "店長經驗是內部、正面（S）；房東漲租是外部、負面（T）。"],
+[15, 0, "公司策略執行一年後，老闆說：「做完了，可以休息了！」依策略管理程序，最需要補上的是哪一步？", ["定義使命與目標", "分析外部環境", "形成策略", "評估結果"], 3, "執行完要檢查目標是否達成，作為下一輪規劃的基礎。"],
+[16, 0, "某品牌「知名度高」（S），但遇到「新對手低價搶市」（T）。下列哪一個是 ST 策略？", ["跟著對手一起大降價", "用品牌強調品質與保固，不打價格戰", "直接退出這個市場", "先招募行銷人才補足弱點"], 1, "ST 是用優勢擋威脅：用品牌的知名度，避開低價競爭。"],
+[17, 0, "這句是願景還是使命？早餐連鎖店：「成為中部上班族最想吃的早餐品牌」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 0, "「成為…」是在描述未來想成為的樣子，所以是願景。"],
+[18, 0, "這句是願景還是使命？社區診所：「為社區長輩提供就近、親切的醫療照護」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 1, "說明「為誰（社區長輩）、提供什麼（醫療照護）」，是使命。"],
+[19, 0, "這句是願景還是使命？物流公司：「讓每一件包裹都能準時、安全地送到顧客手上」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 1, "這是公司每天都要做到的事，是使命。"],
+[20, 0, "這句是願景還是使命？科技大學：「成為亞洲最具實務特色的科技大學」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 0, "「成為…」看的是未來，是願景。"],
+[21, 0, "這句是願景還是使命？電動機車品牌：「打造一座沒有排氣污染的城市」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 0, "描繪未來城市的樣子，是願景。"],
+[22, 0, "這句是願景還是使命？食物銀行（公益團體）：「把即期但安全的食物，送到需要幫助的家庭」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 1, "說明「做什麼、送給誰」，是使命。"],
+[23, 0, "這句是願景還是使命？線上學習平台：「為在職人士提供隨時都能學的課程，幫助他們升級職能」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 1, "說明「為誰、提供什麼課程」，是使命。"],
+[24, 0, "這句是願景還是使命？連鎖健身房：「成為台灣人最常去的運動社群」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 0, "「成為…」看的是未來，是願景。"],
+[25, 0, "這句是願景還是使命？寵物食品公司：「為毛孩提供安全又營養的食物」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 1, "說明「為誰（毛孩）、提供什麼」，是使命。"],
+[26, 0, "這句是願景還是使命？地方銀行：「成為客戶一輩子最信賴的理財夥伴」", ["願景（未來想成為什麼）", "使命（為誰、做什麼）"], 0, "「成為…」是在描述未來想成為的樣子，是願景。"],
+[27, 0, "在 SWOT 中屬於哪一格？手搖飲店：自家研發的黑糖配方，別家做不出同樣的味道", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 0, "配方是自己內部的長處，所以是優勢。"],
+[28, 0, "在 SWOT 中屬於哪一格？補習班：老師流動率高，學生常抱怨一直換老師", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 1, "師資不穩定是補習班內部的問題，所以是劣勢。"],
+[29, 0, "在 SWOT 中屬於哪一格？健康食品公司：台灣 65 歲以上的人口持續增加", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 2, "人口變化是外部環境，對健康食品公司有利，所以是機會。"],
+[30, 0, "在 SWOT 中屬於哪一格？咖啡店：附近一年內新開了三家連鎖咖啡店", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 3, "附近開新店是外部的事，而且會搶客人，所以是威脅。"],
+[31, 0, "在 SWOT 中屬於哪一格？烘焙坊：品牌 IG 有 10 萬粉絲，新品一推就有人排隊", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 0, "粉絲和品牌是自己累積的內部長處，所以是優勢。"],
+[32, 0, "在 SWOT 中屬於哪一格？服飾網拍：自家網站老舊，手機下單常常當機", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 1, "網站老舊是自己內部的不足，所以是劣勢。"],
+[33, 0, "在 SWOT 中屬於哪一格？旅行社：出國旅遊的人越來越多", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 2, "出國人數增加是外部趨勢，對旅行社有利，所以是機會。"],
+[34, 0, "在 SWOT 中屬於哪一格？進口家具店：新台幣貶值，進口家具的成本變高", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 3, "匯率是外部因素，讓進口成本變高，所以是威脅。"],
+[35, 0, "在 SWOT 中屬於哪一格？不鏽鋼吸管工廠：政府限制餐飲業提供一次性塑膠吸管", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 2, "限塑政策是外部環境，對不鏽鋼吸管廠有利，所以是機會。"],
+[36, 0, "在 SWOT 中屬於哪一格？手搖飲店：同一條吸管限用政策，要改用較貴的替代吸管", ["優勢 S", "劣勢 W", "機會 O", "威脅 T"], 3, "同一個政策，對手搖飲店卻是成本增加，所以是威脅。"],
+[37, 1, "手搖飲店推出「第二杯半價」，讓現有客人在現有市場買更多，屬於？", ["市場滲透", "市場發展", "產品發展", "水平整合"], 0, "現有產品、現有市場，靠促銷賣更多，就是市場滲透。"],
+[38, 1, "統一企業成立統一超商，用自己的通路銷售產品，屬於哪一種整合？", ["向後整合", "向前整合", "水平整合", "複合多角化"], 1, "超商是往「下游通路」走，所以是向前整合。"],
+[39, 1, "BCG 矩陣中，「高市場佔有率、低市場成長率」的事業稱為？", ["明星事業", "問題事業", "金牛事業", "落水狗事業"], 2, "市佔率高、成長率低，穩定賺錢，就是金牛事業。"],
+[40, 1, "依生命週期模式，處於「成長期」的事業，對應 BCG 矩陣中的哪一類？", ["問題事業", "明星事業", "金牛事業", "落水狗事業"], 1, "成長期的市場快速成長、市佔率上升，對應明星事業。"],
+[41, 1, "台中一家太陽餅老店，到日本開快閃店，把原本的太陽餅賣給日本消費者。這屬於哪一種成長策略？", ["市場滲透", "市場發展", "產品發展", "集中多角化"], 1, "產品沒變，打入「新的市場」，就是市場發展。"],
+[42, 1, "一家連鎖咖啡店，買下自己的咖啡豆烘焙廠。這屬於哪一種整合成長？", ["向後整合", "向前整合", "水平整合", "複合多角化"], 0, "烘焙廠是「上游供應商」，往上游走是向後整合。"],
+[43, 1, "公司今年接不到訂單，老闆決定暫時關掉一條生產線、減少產品品項，等景氣回升。這屬於哪一種策略？", ["成長策略", "穩定策略", "緊縮策略", "轉型策略"], 2, "短期、問題不太嚴重，先降低營運規模，是緊縮；問題嚴重、要大改業務才是轉型。"],
+[44, 1, "某公司的保健飲料「市佔率高，但市場幾乎不再成長」，每年穩定帶進現金。依 BCG 矩陣，最適合的做法是？", ["大舉投資擴廠", "立刻退出市場", "維持經營，用賺的錢支持其他事業", "降價搶更多市佔"], 2, "這是金牛事業：不必大舉投資，也不必退出，用賺的錢支持其他事業。"],
+[45, 1, "「客人隨時可以換一家買，而且各家產品都差不多」，代表五力中哪一種力量很強？", ["供應商議價能力", "購買者議價能力", "新進入者威脅", "替代品威脅"], 1, "顧客換店很容易、產品又差不多，談條件時就是購買者比較強勢。"],
+[46, 1, "下列何者「不屬於」波特五力分析中的力量？", ["新進入者的威脅", "替代品的威脅", "供應商的議價能力", "政府的補助政策"], 3, "五力是供應商、購買者、現存競爭者、新進入者、替代品，沒有政府。"],
+[47, 1, "全聯以「實在真便宜」提供低價商品給廣泛的家庭顧客，屬於哪一種競爭策略？", ["成本領導", "差異化", "差異化集中", "低成本集中"], 0, "低價＋賣給廣泛的顧客，就是成本領導。"],
+[48, 1, "專門販售大尺碼服飾，鎖定特定身形的顧客提供獨特商品，屬於哪一種競爭策略？", ["成本領導", "差異化", "低成本集中", "差異化集中"], 3, "特定顧客＋獨特商品，就是差異化集中。"],
+[49, 1, "很多人改在家用膠囊咖啡機沖咖啡，咖啡店的客人變少了。這是五力中的哪一種力量？", ["供應商議價能力", "購買者議價能力", "新進入者威脅", "替代品威脅"], 3, "不同的產品，卻滿足同樣「想喝咖啡」的需求，是替代品。"],
+[50, 1, "某手機品牌的關鍵晶片只有一家廠商能做，對方要漲價，手機廠也只能接受。這代表五力中的哪一種力量很強？", ["供應商議價能力", "購買者議價能力", "現存競爭者威脅", "替代品威脅"], 0, "原料獨特、只有一家能做，供應商說了算。"],
+[51, 1, "某手機品牌不跟對手打價格戰，而是主打自家設計的相機與作業系統，售價比同級手機高，仍賣給各年齡層的一般消費者。這屬於哪一種競爭策略？", ["成本領導", "差異化", "低成本集中", "差異化集中"], 1, "獨特＋賣給廣泛的一般消費者，就是差異化。"],
+[52, 1, "學校附近新開的便當店，專攻健身族群，主打低醣、高蛋白，價格比一般便當高。這屬於哪一種競爭策略？", ["成本領導", "差異化", "低成本集中", "差異化集中"], 3, "鎖定健身族群（特定顧客），又提供不一樣的餐點，是差異化集中。"],
+[53, 2, "依管理學的定義，「職權」的權力主要來自於？", ["個人魅力", "職位", "專業知識", "年資"], 1, "職權來自「職位」，不是個人；換人當經理，職權還在那個職位上。"],
+[54, 2, "組員要負責「專案如期完成」，卻不能指揮成員或調整時程，這是？", ["有職無責", "權責相當", "有責無職", "直線職權"], 2, "要負責任，卻沒有指揮的權力，就是有責無職。"],
+[55, 2, "依職權的類型，「上司對部屬直接下達命令、指揮工作」的是？", ["直線職權", "幕僚職權", "功能職權", "參照權力"], 0, "直線職權就是上司對部屬「下命令」的權力。"],
+[56, 2, "規章多、層級分明、較僵固，適合穩定環境的是？", ["有機式組織", "虛擬組織", "非正式組織", "機械式組織"], 3, "層級多、規章多、較僵固，是機械式；彈性大、適合變動環境的是有機式。"],
+[57, 2, "公司法務部對業務部的合約提出修改建議，但不能直接命令業務人員照做。這屬於哪一種職權？", ["幕僚職權", "直線職權", "功能職權", "參照權力"], 0, "只能提供建議、不能下命令，就是幕僚職權。"],
+[58, 2, "員工下班後自己組了「羽球社」，大家在球場上交流公司的大小事。這屬於？", ["正式組織", "機械式組織", "非正式組織", "矩陣式組織"], 2, "因興趣、情感自然形成，不在組織圖上，是非正式組織。"],
+[59, 2, "某公司每位主管都管 4 個人，共有 3 個層級，全公司總人數是？", ["13 人", "21 人", "64 人", "85 人"], 1, "每層人數＝上一層 × 4：1＋4＋16＝21 人。"],
+[60, 2, "「控制幅度」愈大，組織通常會？", ["層級愈多、愈高聳", "層級愈少、愈扁平", "愈集權", "正式化愈高"], 1, "一位主管管的人愈多，需要的層級就愈少，組織愈扁平。"],
+[61, 2, "「從高層到基層，一條連續的職權關係」是指？", ["指揮鏈", "專業分工", "控制幅度", "正式化"], 0, "指揮鏈是從高層到基層、一層管一層的職權關係。"],
+[62, 2, "汽車公司依北區、中區、南區設立營業處，屬於哪一種部門劃分？", ["功能別", "產品別", "地區別", "顧客別"], 2, "依地理區域（北、中、南）劃分，是地區別。"],
+[63, 2, "銀行把部門分成「個人金融部」與「企業金融部」，分別服務一般民眾與公司行號。這屬於哪一種部門劃分？", ["功能別", "產品別", "程序別", "顧客別"], 3, "依服務的對象（一般民眾、公司行號）劃分，是顧客別。"],
+[64, 2, "連鎖超商總部把新品上架、促銷活動，交給各區經理依當地情況自己決定。這代表組織偏向？", ["集權", "指揮鏈統一", "高度正式化", "分權"], 3, "決策權下授給區經理，就是分權。"],
+[65, 2, "成員同時向功能主管與專案主管報告，容易產生「雙重指揮鏈」的是？", ["簡單式結構", "功能式結構", "矩陣式結構", "事業部結構"], 2, "功能部門和專案小組交叉，成員有兩位主管，是矩陣式。"],
+[66, 2, "公司只保留設計與品牌，製造、物流都外包給其他廠商，形成合作網路，屬於？", ["倒金字塔型組織", "網路組織", "機械式組織", "功能式結構"], 1, "只保留核心工作，其他外包給合作廠商，是網路組織。"],
+[67, 2, "依生產、行銷、財務、人資等專業來劃分部門的結構是？", ["簡單式", "矩陣式", "事業部", "功能式"], 3, "依專業功能劃分部門，就是功能式。"],
+[68, 2, "依專案組成團隊，成員沒有固定部門，專案結束就投入下一個專案，這是？", ["專案式", "事業部", "功能式", "簡單式"], 0, "沒有固定部門、跟著專案走，是專案式。"],
+[69, 2, "巷口早餐店只有老闆和三位店員，進貨、排班、定價全由老闆一個人決定。這是哪一種結構？", ["簡單式", "功能式", "矩陣式", "自由式"], 0, "人少、權力集中在老闆一個人，是簡單式。"],
+[70, 2, "統一企業依飲料、泡麵、麵包等產品成立各自的部門，各部門自負盈虧。這是哪一種結構？", ["功能式", "虛擬組織", "專案式", "事業部"], 3, "依產品成立部門，又各自負責盈虧，是事業部。"],
+[71, 2, "控制程序的第一個步驟是？", ["衡量實際績效", "設定衡量績效的標準", "採取修正行動", "比較實際績效與標準"], 1, "先有標準，才能衡量、比較、修正。"],
+[72, 2, "餐廳在顧客抱怨之後，才檢討菜色並改善，屬於哪一種控制？", ["前向控制", "即時控制", "回饋控制", "投入控制"], 2, "事情發生之後才改善，是回饋控制（事後）。"],
+[73, 2, "工廠在原料進廠前先檢驗品質，屬於哪一種控制？", ["前向控制", "即時控制", "回饋控制", "財務控制"], 0, "在問題發生之前先預防，是前向控制（事前）。"],
+[74, 2, "公司向業界最佳典範學習並複製其做法，屬於哪一種績效控制？", ["全面品質管理", "標竿管理", "平衡計分卡", "財務稽核"], 1, "向業界最佳典範學習，就是標竿管理。"],
+[75, 2, "餐飲集團的區經理每天到各分店巡店，看到問題就當場指導員工改正。這是哪一種行為控制？", ["標準作業流程", "官僚控制", "直接監督", "財務稽核"], 2, "主管到現場走動、直接指導員工，是直接監督（走動式管理）。"],
+[76, 2, "某門市連續三季都「輕鬆超標」，主管決定把下一季的業績目標往上調。這是哪一種修正行動？", ["修正偏誤", "維持現狀", "即時修正", "修正標準"], 3, "績效一直超標，代表標準訂得太低，要修正的是標準。"],
+[77, 3, "部屬因為敬佩主管的為人而願意追隨，主管運用的是哪一種權力？", ["法制權", "強制權", "專家權", "參照權"], 3, "權力來自個人魅力與敬重，是參照權。"],
+[78, 3, "關於領導與管理，下列何者正確？", ["領導只能透過正式職權", "管理者的主要任務是創造願景", "領導者可能由群體自然產生", "領導與管理完全相同"], 2, "領導者可以由任命產生，也可能由群體自然產生；創造願景是領導者的任務。"],
+[79, 3, "主管能決定誰加薪、發獎金、升遷，運用的是哪一種權力？", ["法制權", "強制權", "專家權", "獎賞權"], 3, "能給予獎勵的權力，是獎賞權。"],
+[80, 3, "大家都聽資深工程師的意見，因為他的技術最好，這是哪一種權力？", ["參照權", "專家權", "法制權", "強制權"], 1, "影響力來自專業知識與技能，是專家權。"],
+[81, 3, "主管用「記過、扣薪」讓部屬不敢不服從，運用的是？", ["獎賞權", "強制權", "參照權", "專家權"], 1, "用處罰讓人服從，是強制權。"],
+[82, 3, "店長因為「職位」而有權替員工排班，這是哪一種權力？", ["法制權", "專家權", "參照權", "獎賞權"], 0, "組織賦予這個職位的權力，是法制權。"],
+[83, 3, "依情境領導理論，部屬「有能力、但沒有意願」（M3），最適合哪一種領導？", ["告知型", "推銷型", "參與型", "授權型"], 2, "M3 有能力、沒意願，要找他一起做決策，給予支持。"],
+[84, 3, "費德勒認為，情境「非常有利」或「非常不利」時，哪一種領導較有效？", ["關係導向", "民主型", "任務導向", "放任型"], 2, "情境非常有利或非常不利，用任務導向；中等才用關係導向。"],
+[85, 3, "管理方格中，研究發現績效最佳的是？", ["(1,1) 放任管理", "(9,1) 任務管理", "(5,5) 中庸之道", "(9,9) 團隊管理"], 3, "(9,9) 同時高度關心生產和員工。"],
+[86, 3, "依情境領導理論，部屬「有能力、也有意願」（M4），最適合哪一種領導？", ["告知型", "推銷型", "參與型", "授權型"], 3, "M4 有能力、有意願，可以放手讓他自己決定。"],
+[87, 3, "新來的工讀生什麼都不會，但很想學、很積極。依情境領導理論，店長最適合用哪一種方式？", ["告知型", "推銷型", "參與型", "授權型"], 1, "這是 M2：沒能力、有意願，要一邊指導一邊支持，並說明理由。"],
+[88, 3, "主管宣布：「這個月業績達標，每人加發 3,000 元獎金。」這最接近哪一種領導？", ["交易型領導", "轉換型領導", "魅力型領導", "願景型領導"], 0, "用報酬交換績效，就是交易型領導。"],
+[89, 3, "依雙因子理論，下列何者屬於「保健因素」？", ["升遷", "成就感", "薪資", "工作本身的挑戰"], 2, "薪資屬於保健因素，只能防止不滿；升遷、成就感、工作挑戰是激勵因素。"],
+[90, 3, "依馬斯洛的需求層級理論，什麼樣的需求才有激勵作用？", ["已被滿足的需求", "尚未被滿足的需求", "只有生理需求", "只有自我實現需求"], 1, "已經滿足的需求就沒有激勵作用了。"],
+[91, 3, "馬斯洛需求層級中，最高層的需求是？", ["尊重需求", "社會需求", "安全需求", "自我實現需求"], 3, "由低到高：生理、安全、社會、自尊（尊重）、自我實現。"],
+[92, 3, "認為員工天生懶惰、逃避責任，必須嚴加管控，屬於？", ["X 理論", "Y 理論", "雙因子理論", "需求層級理論"], 0, "X 理論認為人性本惡，要嚴格管控；Y 理論相反。"],
+[93, 3, "公司冷氣壞了，員工一直抱怨；修好之後大家不抱怨了，但也沒有變得更認真。冷氣屬於？", ["保健因素", "激勵因素", "安全需求", "自我實現"], 0, "修好只能消除不滿，不會讓人更拚，所以是保健因素。"],
+[94, 3, "主管認為「只要給目標、給空間，員工就會主動負責」，所以常讓員工自己決定做法。這屬於？", ["X 理論", "保健因素", "Y 理論", "生理需求"], 2, "相信員工會主動負責，並多授權，是 Y 理論。"],
+[95, 3, "員工覺得「再怎麼努力也達不到業績目標」，期望理論中哪一環出了問題？", ["期望", "工具性", "價值", "公平"], 0, "「努力 → 績效」這一段斷了，就是期望出了問題。"],
+[96, 3, "主管對員工的無理抱怨「視而不見、不做回應」，屬於增強理論的哪一種？", ["正增強", "負增強", "懲罰", "消滅"], 3, "什麼都不給、不回應，讓不好的行為慢慢減少，是消滅。"],
+[97, 3, "依公平理論，員工會拿什麼跟別人比較？", ["工作時數", "薪資總額", "所得與投入的比率", "學歷高低"], 2, "公平理論比的是「所得 ÷ 投入」，不是只比薪水。"],
+[98, 3, "業務員達成業績就獲得公開表揚，之後更努力衝業績，這是哪一種增強？", ["正增強", "負增強", "懲罰", "消滅"], 0, "給員工喜歡的東西（表揚），讓好行為增加，是正增強。"],
+[99, 3, "小美發現，同期進公司、工作量比她少的同事，薪水卻比她高，於是她決定不再主動加班。這最能用哪個理論解釋？", ["期望理論", "公平理論", "雙因子理論", "增強理論"], 1, "她拿自己和同事的所得與投入比較，覺得不公平，就減少投入。"],
+[100, 3, "公司規定：只要連續三個月零客訴，就不用再寫員工最討厭的「每週檢討報告」。這是哪一種增強？", ["正增強", "負增強", "懲罰", "消滅"], 1, "拿走員工討厭的東西（檢討報告），讓好行為增加，是負增強，不是懲罰。"]
+];
+const $=i=>document.getElementById(i),KEY='mgmt1151-final',L='ABCD';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let skew=0,locked=false,timer,arm=0;
+let S={done:{},units:UNITS.map((_,i)=>i),mode:'all',run:null};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.units))S=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const get=n=>Q[n-1];
+function begin(list){S.run={ids:list,pos:0,ord:Object.fromEntries(list.map(n=>[n,mix(get(n)[3].map((_,i)=>i))])),ans:{},end:false};save();draw()}
+function pick(){
+  const pool=Q.filter(q=>S.units.includes(q[1])).map(q=>q[0]);
+  if(S.mode=='rand')return mix(pool).slice(0,30);
+  if(S.mode=='new')return pool.filter(n=>!(n in S.done));
+  if(S.mode=='bad')return pool.filter(n=>S.done[n]===0);
+  return pool}
+function start(){
+  const l=pick();$('msg').textContent='';
+  if(!l.length){$('msg').textContent=!S.units.length?'請至少選一個單元。':S.mode=='bad'?'這些單元目前沒有錯題。':'這些單元都做過了，可以改選「依序練習」。';return}
+  begin(l)}
+function answer(k){
+  const r=S.run,n=r.ids[r.pos];if(locked||r.end||n in r.ans||!(k in r.ord[n]))return;
+  r.ans[n]=r.ord[n][k];S.done[n]=r.ans[n]===get(n)[4]?1:0;save();draw()}
+function go(p){const r=S.run;if(locked)return;if(p>=r.ids.length)r.end=true;else if(p>=0){r.pos=p;r.end=false}save();draw();if(!r.end)$('q').focus({preventScroll:true})}
+function units(){
+  $('units').innerHTML=UNITS.map((u,i)=>{const a=Q.filter(q=>q[1]==i),ok=a.filter(q=>S.done[q[0]]===1).length;
+    return `<label><input type="checkbox" id="u${i}" value="${i}"${S.units.includes(i)?' checked':''}><span>${esc(u)}<small>答對 ${ok}／${a.length} 題</small></span></label>`}).join('')}
+function draw(){
+  if(locked)return;
+  const r=S.run,n=r.ids[r.pos],q=get(n),a=r.ans[n],did=n in r.ans,all=Object.keys(r.ans).length,ok=r.ids.filter(x=>r.ans[x]===get(x)[4]).length;
+  units();document.querySelector(`[name=m][value=${S.mode}]`).checked=true;
+  $('play').hidden=r.end;$('end').hidden=!r.end;
+  $('pos').textContent=`第 ${r.pos+1}／${r.ids.length} 題　題號 ${n}　${UNITS[q[1]]}`;
+  $('score').textContent=`已作答 ${all} 題，答對 ${ok} 題`;
+  document.querySelector('#bar i').style.width=all/r.ids.length*100+'%';
+  $('q').textContent=q[2];
+  $('opts').innerHTML=r.ord[n].map((o,k)=>{const c=did?(o===q[4]?'ok':o===a?'no':''):'';
+    return `<button data-k="${k}" class="${c}"${did?' disabled':''}><span>${L[k]}</span><span>${esc(q[3][o])}</span><em>${c=='ok'?'正確答案':c=='no'?'你的答案':''}</em></button>`}).join('');
+  $('why').hidden=!did;$('why').innerHTML=did?`<b>${a===q[4]?'答對了':'答錯了'}</b>${esc(q[5])}`:'';
+  $('prev').disabled=r.pos==0;$('next').textContent=r.pos==r.ids.length-1?'看結果':did?'下一題':'先跳過';
+  $('map').innerHTML=r.ids.map((x,i)=>`<button data-p="${i}" aria-label="題號 ${x}${x in r.ans?(r.ans[x]===get(x)[4]?'，答對':'，答錯'):''}" class="${x in r.ans?(r.ans[x]===get(x)[4]?'ok':'no'):''}${i==r.pos&&!r.end?' cur':''}">${x}</button>`).join('');
+  if(r.end){
+    const bad=r.ids.filter(x=>x in r.ans&&r.ans[x]!==get(x)[4]),skip=r.ids.length-all;
+    $('big').textContent=`${ok}／${r.ids.length}`;
+    $('sum').textContent=`答對 ${ok} 題，答錯 ${bad.length} 題`+(skip?`，還有 ${skip} 題沒作答。`:'。');
+    $('again').hidden=!bad.length;
+    $('bad').innerHTML=bad.map(x=>{const b=get(x);return `<li>題號 ${x}：${esc(b[2])}<br>你選「${esc(b[3][r.ans[x]])}」，正確答案是 <b>${esc(b[3][b[4]])}</b><br>${esc(b[5])}</li>`}).join('')}}
+function shut(){
+  locked=true;Q=[];clearInterval(timer);
+  $('app').remove();$('left').textContent='';$('lock').hidden=false}
+function tick(){
+  if(locked)return true;
+  const m=LOCK-Date.now()-skew;if(m<=0){shut();return true}
+  const d=Math.floor(m/864e5),h=Math.floor(m/36e5)%24,k=Math.floor(m/6e4)%60,s=Math.floor(m/1e3)%60;
+  $('left').innerHTML='1/4 19:45 自動關閉，還有 <b>'+(d?`${d} 天 ${h} 小時`:h?`${h} 小時 ${k} 分`:`${k} 分 ${s} 秒`)+'</b>';return false}
+if(!tick()){
+  const r=S.run;if(!r||!Array.isArray(r.ids)||!r.ids.length||!r.ids.every(n=>get(n)&&r.ord&&r.ord[n]))begin(Q.map(q=>q[0]));else draw();
+  timer=setInterval(tick,1000);
+  document.addEventListener('visibilitychange',tick);addEventListener('pageshow',tick);
+  if(location.protocol.startsWith('http'))fetch(location.href,{method:'HEAD',cache:'no-store'}).then(x=>{const t=Date.parse(x.headers.get('date'));if(t){skew=t-Date.now();tick()}}).catch(()=>{});
+  $('start').onclick=start;
+  $('units').onchange=e=>{const i=+e.target.value;S.units=e.target.checked?[...S.units,i].sort():S.units.filter(x=>x!=i);save();start()};
+  $('modes').onchange=e=>{S.mode=e.target.value;save();start()};
+  $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.k)};
+  $('map').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.p);$('play').scrollIntoView()}};
+  $('prev').onclick=()=>go(S.run.pos-1);$('next').onclick=()=>go(S.run.pos+1);
+  $('back').onclick=()=>go(0);
+  $('again').onclick=()=>{const r=S.run;begin(r.ids.filter(x=>x in r.ans&&r.ans[x]!==get(x)[4]));scrollTo(0,0)};
+  $('clear').onclick=e=>{if(!arm){arm=1;e.target.textContent='再按一次就清除';setTimeout(()=>{arm=0;if($('clear'))$('clear').textContent='清除全部紀錄'},4000);return}
+    arm=0;e.target.textContent='清除全部紀錄';S.done={};S.mode='all';S.units=UNITS.map((_,i)=>i);begin(Q.map(q=>q[0]))};
+  addEventListener('keydown',e=>{if(locked||S.run.end||e.ctrlKey||e.altKey||e.metaKey||e.target.name=='m')return;
+    if(/^[1-4]$/.test(e.key))answer(e.key-1);else if(e.key=='ArrowRight')go(S.run.pos+1);else if(e.key=='ArrowLeft')go(S.run.pos-1)});
+}
+}
+</script>
+</body>
+</html>
