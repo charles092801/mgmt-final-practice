@@ -78,7 +78,8 @@ input:checked+span small{color:#d4e5ee}
 <section class="w" id="end" hidden><h2>這一組的結果</h2><p id="big"></p><p id="sum"></p>
 <div class="row"><button class="go" id="again">重練這次的錯題</button><button id="back">回去看題目</button></div><ul id="bad"></ul></section>
 <section class="w"><h2>這一組的題號</h2><div id="map"></div>
-<p class="note">題號和「舊題總複習 100 題」相同。綠色是答對，紅色是答錯。練習紀錄只存在這台裝置的瀏覽器，不會傳給老師，也不算分。</p>
+<p class="note">題號和「舊題總複習 100 題」相同。綠色是答對，紅色是答錯。練習進度存在這台裝置的瀏覽器。</p>
+<p class="note">為了了解使用情形，這一頁會匿名統計：隨機產生的裝置代碼、使用時間、作答的題號和答案。不會記錄姓名或學號，也不算分。</p>
 <div class="row"><button id="clear">清除全部紀錄</button></div></section>
 </main>
 <script>
@@ -195,6 +196,20 @@ let S={done:{},units:UNITS.map((_,i)=>i),mode:'all',run:null};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done&&Array.isArray(o.units))S=o}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const get=n=>Q[n-1];
+/* 匿名使用統計：裝置代碼是隨機產生的，傳不出去時先留著下次再傳，不影響練習 */
+const EP="https://script.google.com/macros/s/AKfycby3eQS9NvHS2EvvHHSZYLKgVp59U_3ef9MxE30ySNoYmXLHFHbwURJmacsInrj0_Vn7Pg/exec";let dev='',buf=[],busy=false,wait=0,lastT=0;
+const keep=()=>{try{localStorage.setItem(KEY+'-q',JSON.stringify(buf))}catch(e){}};
+try{dev=localStorage.getItem(KEY+'-id')||'';const b=JSON.parse(localStorage.getItem(KEY+'-q'));if(Array.isArray(b))buf=b}catch(e){}
+if(!/^[a-z0-9]{12}$/.test(dev)){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>(x%36).toString(36)).join('');try{localStorage.setItem(KEY+'-id',dev)}catch(e){}}
+async function send(){
+  clearTimeout(wait);wait=0;if(busy||!buf.length)return;busy=true;const part=buf.slice(0,50);let ok=false;
+  try{const r=await fetch(EP,{method:'POST',credentials:'omit',keepalive:true,body:JSON.stringify({id:dev,e:part})});ok=(await r.json()).ok===1}catch(e){}
+  busy=false;if(ok){buf=buf.slice(part.length);keep()}
+  if(buf.length&&!wait)wait=setTimeout(send,ok&&buf.length>=10?500:45000)}
+function log(n,o,c){
+  if(!location.protocol.startsWith('http'))return;
+  lastT=Math.max(Date.now()+skew,lastT+1,buf.length?buf[buf.length-1][0]+1:0);buf.push([lastT,n,o,c]);if(buf.length>600)buf.shift();keep();
+  if(!n||buf.length>=10)send();else if(!wait)wait=setTimeout(send,30000)}
 function begin(list){S.run={ids:list,pos:0,ord:Object.fromEntries(list.map(n=>[n,mix(get(n)[3].map((_,i)=>i))])),ans:{},end:false};save();draw()}
 function pick(){
   const pool=Q.filter(q=>S.units.includes(q[1])).map(q=>q[0]);
@@ -208,7 +223,7 @@ function start(){
   begin(l)}
 function answer(k){
   const r=S.run,n=r.ids[r.pos];if(locked||r.end||n in r.ans||!(k in r.ord[n]))return;
-  r.ans[n]=r.ord[n][k];S.done[n]=r.ans[n]===get(n)[4]?1:0;save();draw()}
+  r.ans[n]=r.ord[n][k];S.done[n]=r.ans[n]===get(n)[4]?1:0;save();draw();log(n,r.ans[n]+1,S.done[n])}
 function go(p){const r=S.run;if(locked)return;if(p>=r.ids.length)r.end=true;else if(p>=0){r.pos=p;r.end=false}save();draw();if(!r.end)$('q').focus({preventScroll:true})}
 function units(){
   $('units').innerHTML=UNITS.map((u,i)=>{const a=Q.filter(q=>q[1]==i),ok=a.filter(q=>S.done[q[0]]===1).length;
@@ -234,7 +249,7 @@ function draw(){
     $('again').hidden=!bad.length;
     $('bad').innerHTML=bad.map(x=>{const b=get(x);return `<li>題號 ${x}：${esc(b[2])}<br>你選「${esc(b[3][r.ans[x]])}」，正確答案是 <b>${esc(b[3][b[4]])}</b><br>${esc(b[5])}</li>`}).join('')}}
 function shut(){
-  locked=true;Q=[];clearInterval(timer);
+  locked=true;Q=[];clearInterval(timer);send();
   $('app').remove();$('left').textContent='';$('lock').hidden=false}
 function tick(){
   if(locked)return true;
@@ -243,7 +258,8 @@ function tick(){
   $('left').innerHTML='1/4 19:40 自動關閉，還有 <b>'+(d?`${d} 天 ${h} 小時`:h?`${h} 小時 ${k} 分`:`${k} 分 ${s} 秒`)+'</b>';return false}
 if(!tick()){
   const r=S.run;if(!r||!Array.isArray(r.ids)||!r.ids.length||!r.ids.every(n=>get(n)&&r.ord&&r.ord[n]))begin(Q.map(q=>q[0]));else draw();
-  timer=setInterval(tick,1000);
+  timer=setInterval(tick,1000);log(0,0,0);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')send()});
   document.addEventListener('visibilitychange',tick);addEventListener('pageshow',tick);
   if(location.protocol.startsWith('http'))fetch(location.href,{method:'HEAD',cache:'no-store'}).then(x=>{const t=Date.parse(x.headers.get('date'));if(t){skew=t-Date.now();tick()}}).catch(()=>{});
   $('start').onclick=start;
