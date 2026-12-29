@@ -54,12 +54,15 @@ input:checked+span small{color:#d4e5ee}
 .note{font-size:15px;color:var(--sub);margin-top:14px}
 #lock{min-height:75vh;display:grid;align-content:center;gap:14px;font-size:19px}#lock h2{font-size:34px}
 [hidden]{display:none!important}
+#pub{background:var(--soft);border-bottom:1px solid var(--line)}#pub .w{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
+#pub b{font-size:1.25em;font-variant-numeric:tabular-nums}#pub button{padding:4px 12px;min-height:40px}#pub small{flex-basis:100%;color:var(--sub)}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>管理學期末考練習題庫</h1><p id="left"></p></div></header>
 <div id="lock" class="w" hidden><h2>準備考試，題庫已關閉</h2><p>1/4（一）19:40 起停止練習。選擇題請收起所有資料，在 Zuvio 作答。</p><p class="note">如果還沒到考試時間就看到這一頁，請聯絡老師。</p></div>
 <main id="app">
+<section id="pub" aria-label="大家的練習狀況" hidden><div class="w"></div></section>
 <section id="set"><div class="w">
 <fieldset><legend>練習單元</legend><div id="units" style="display:contents"></div></fieldset>
 <fieldset id="modes"><legend>練習方式</legend>
@@ -206,6 +209,15 @@ async function send(){
   try{const r=await fetch(EP,{method:'POST',credentials:'omit',keepalive:true,body:JSON.stringify({id:dev,e:part})});ok=(await r.json()).ok===1}catch(e){}
   busy=false;if(ok){buf=buf.slice(part.length);keep()}
   if(buf.length&&!wait)wait=setTimeout(send,ok&&buf.length>=10?500:45000)}
+/* 大家的練習狀況：只讀彙總數字，讀不到就不顯示 */
+let hard=[];
+async function pub(){
+  if(locked||document.hidden||!location.protocol.startsWith('http'))return;
+  try{const d=await(await fetch(EP,{credentials:'omit'})).json(),box=$('pub');if(locked||!box||d.ok!==1||typeof d.people!='number')return;
+    const f=x=>Number(x).toLocaleString('zh-TW');
+    hard=(d.hard||[]).map(x=>x[0]).filter(n=>get(n));
+    box.firstElementChild.innerHTML=d.people?`<span>已有 <b>${f(d.people)}</b> 人使用</span><span>今天 <b>${f(d.today)}</b> 人</span><span>共作答 <b>${f(d.ans)}</b> 題次</span>`+(d.rate==null?'':`<span>平均答對率 <b>${f(d.rate)}%</b></span>`)+(hard.length?`<button id="hard">練大家最常錯的 ${hard.length} 題</button>`:'')+'<small>人數以裝置計算，約每分鐘更新。</small>':'<span>還沒有人使用，你是第一個！</span>';
+    box.hidden=false}catch(e){}}
 function log(n,o,c){
   if(!location.protocol.startsWith('http'))return;
   lastT=Math.max(Date.now()+skew,lastT+1,buf.length?buf[buf.length-1][0]+1:0);buf.push([lastT,n,o,c]);if(buf.length>600)buf.shift();keep();
@@ -258,7 +270,8 @@ function tick(){
   $('left').innerHTML='1/4 19:40 自動關閉，還有 <b>'+(d?`${d} 天 ${h} 小時`:h?`${h} 小時 ${k} 分`:`${k} 分 ${s} 秒`)+'</b>';return false}
 if(!tick()){
   const r=S.run;if(!r||!Array.isArray(r.ids)||!r.ids.length||!r.ids.every(n=>get(n)&&r.ord&&r.ord[n]))begin(Q.map(q=>q[0]));else draw();
-  timer=setInterval(tick,1000);log(0,0,0);
+  timer=setInterval(tick,1000);log(0,0,0);setTimeout(pub,1500);setInterval(pub,90000);
+  $('pub').onclick=e=>{if(e.target.id=='hard'&&hard.length){begin([...hard]);$('play').scrollIntoView()}};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')send()});
   document.addEventListener('visibilitychange',tick);addEventListener('pageshow',tick);
   if(location.protocol.startsWith('http'))fetch(location.href,{method:'HEAD',cache:'no-store'}).then(x=>{const t=Date.parse(x.headers.get('date'));if(t){skew=t-Date.now();tick()}}).catch(()=>{});
